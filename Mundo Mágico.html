@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Mágico: Stitch & Unicornios</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Bubblegum Sans', cursive;
+        }
+
+        body {
+            background: linear-gradient(120deg, #ffd1dc, #e0c3fc, #c8f0f9);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Elementos flotantes (flores y unicornios) */
+        .float-element {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            font-size: 2.6rem; /* Tamaño de los emojis */
+            animation: flotar 15s linear infinite;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Stitch animado (saltar y mover la cola) */
+        .stitch {
+            position: absolute;
+            bottom: 150px;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/3680/3680397.png');
+            background-size: cover;
+            animation: saltarStitch 3s ease-in-out infinite, moverCola 1s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        @keyframes saltarStitch {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        @keyframes moverCola {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(10deg);
+            }
+        }
+
+        /* Título principal */
+        .titulo {
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 4;
+        }
+
+        .titulo h1 {
+            font-size: 2.8rem;
+            color: #ff69b4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 1rem;
+        }
+
+        .titulo p {
+            font-size: 1.2rem;
+            color: #8a2be2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Carta interactiva (segunda sección) */
+        .seccion-carta {
+            position: relative;
+            z-index: 4;
+            max-width: 600px;
+            margin: 5rem auto 3rem;
+            padding: 0 2rem;
+        }
+
+        .carta {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .carta:hover {
+            transform: translateY(-10px);
+        }
+
+        .carta-portada {
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+        }
+
+        .carta-portada h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .carta-contenido {
+            padding: 2rem;
+            display: none; /* Oculto por defecto */
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .carta-contenido.mostrar {
+            display: block;
+            animation: aparecer 0.5s ease-in-out;
+        }
+
+        @keyframes aparecer {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pie {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 4;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Adaptación a móviles */
+        @media (max-width: 768px) {
+            .titulo h1 {
+                font-size: 2rem;
+            }
+            .stitch {
+                width: 80px;
+                height: 80px;
+                bottom: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos flotantes (flores y unicornios) -->
+    <div id="contenedor-flotantes"></div>
+
+    <!-- Stitch animado -->
+    <div class="stitch"></div>
+
+    <!-- Título principal -->
+    <div class="titulo">
+        <h1>Mundo de Stitch & Unicornios!</h1>
+        <p>Donde los colores bailan, los unicornios y las flores flotan, y los amigos mágicos te acompañan en cada paso ✨ 🌹🌸</p>
+    </div>
+
+    <!-- Sección 2: Carta interactiva -->
+    <div class="seccion-carta">
+        <div class="carta">
+            <div class="carta-portada" id="portada-carta">
+                <h2>¡Abre la carta mágica!</h2>
+                <p>Toca aquí para descubrir un mensaje especial 🎀</p>
+            </div>
+            <div class="carta-contenido" id="contenido-carta">
+                <p>Hola, amig@!</p>
+                <p>Espero que este pequeño mundo te haga sonreír. Recuerda que la magia está en los detalles: en los unicornios 🦄 y en la belleza de las flores que flotan a tu alrededor.</p>
+                <p>Que tu día esté lleno de alegría y sorpresas bonitas. ¡Te quiero mucho! 🌸 🧸</p>
+                <p class="text-right" style="margin-top: 1rem; color: #ff69b4;">— Tu amigo mágico</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <div class="pie">
+        <p>✨ Mundo Mágico Creado con Amor en Visual Studio Code ✨</p>
+    </div>
+
+    <!-- JavaScript para generar elementos flotantes y controlar la carta -->
+    <script>
+        // Generar elementos flotantes aleatorios (flores y unicornios)
+        const contenedorFlotantes = document.getElementById('contenedor-flotantes');
+        const cantidadFlotantes = 20;
+
+        const elementos = ['🌸', '🦄','💕']; // Lista de emojis
+
+        for (let i = 0; i < cantidadFlotantes; i++) {
+            const elemento = document.createElement('div');
+            elemento.classList.add('float-element');
+            elemento.textContent = elementos[Math.floor(Math.random() * elementos.length)]; // Seleccionar emoji aleatorio
+            
+            // Posición aleatoria
+            elemento.style.left = `${Math.random() * 100}vw`;
+            
+            // Duración y retraso de animación aleatorios
+            elemento.style.animationDuration = `${10 + Math.random() * 15}s`;
+            elemento.style.animationDelay = `${Math.random() * 10}s`;
+            
+            contenedorFlotantes.appendChild(elemento);
+        }
+
+        // Controlar la carta (abrir/cerrar al tocar)
+        const portadaCarta = document.getElementById('portada-carta');
+        const contenidoCarta = document.getElementById('contenido-carta');
+
+        portadaCarta.addEventListener('click', () => {
+            contenidoCarta.classList.toggle('mostrar');
+            if (contenidoCarta.classList.contains('mostrar')) {
+                portadaCarta.innerHTML = `<h2>¡La carta está abierta!</h2><p>Toca aquí para cerrarla 🎀</p>`;
+            } else {
+                portadaCarta.innerHTML = `<h2>¡Abre la carta mágica!</h2><p>Toca aquí para descubrir un mensaje especial 🎀</p>`;
+            }
+        });
+    </script>
+</body>
+</html>
